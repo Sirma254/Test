@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Device Finance Manager (Demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --main:#00ff99;
+  --bg1:#0f2027;
+  --bg2:#203a43;
+  --bg3:#2c5364;
+}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  color:#fff;
+}
+
+.container{
+  max-width:420px;
+  margin:40px auto;
+  background:#111;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 0 25px var(--main);
+}
+
+h1{ text-align:center; color:var(--main); }
+.subtitle{
+  text-align:center;
+  font-size:13px;
+  color:#aaa;
+  margin-bottom:20px;
+}
+
+label{ margin-top:10px; display:block; }
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:6px;
+  border:none;
+  background:#222;
+  color:#fff;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:20px;
+  background:var(--main);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.terminal{
+  background:#000;
+  margin-top:20px;
+  padding:10px;
+  height:160px;
+  overflow-y:auto;
+  font-family:monospace;
+  color:#00ff00;
+  border-radius:6px;
+}
+
+.error{
+  text-align:center;
+  color:#ff4444;
+  margin-top:10px;
+}
+
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:#666;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Device Finance Manager</h1>
+  <p class="subtitle">UI Demo • M-KOPA • Safaricom • Watu Credit</p>
+
+  <label>Device IMEI</label>
+  <input type="text" maxlength="15" placeholder="Enter IMEI">
+
+  <label>Financing Company</label>
+  <select onchange="companyTheme(this.value)">
+    <option value="">Select Company</option>
+    <option value="mkopa">M-KOPA</option>
+    <option value="safaricom">Safaricom</option>
+    <option value="watu">Watu Credit</option>
+  </select>
+
+  <label>Authorization Password</label>
+  <input type="password"
+         id="password"
+         placeholder="••••••••"
+         autocomplete="off"
+         oncopy="return false"
+         onpaste="return false"
+         oncut="return false">
+
+  <button onclick="runDemo()">Initialize Process</button>
+
+  <div class="error" id="error"></div>
+
+  <div class="terminal" id="terminal">
+    > Awaiting authorization...
+  </div>
+
+  <div class="footer">
+    Demo UI Only • No Real Unlocking
+  </div>
+</div>
+
+<script>
+const CORRECT_PASSWORD = "MKOPA@1234";
+
+function companyTheme(c){
+  const r=document.documentElement.style;
+
+  const themes={
+    mkopa:["#00ff99","#003322","#005533","#007744"],
+    safaricom:["#00ff00","#003300","#005500","#007700"],
+    watu:["#ff9900","#331a00","#4d2600","#663300"]
+  };
+
+  if(themes[c]){
+    r.setProperty("--main",themes[c][0]);
+    r.setProperty("--bg1",themes[c][1]);
+    r.setProperty("--bg2",themes[c][2]);
+    r.setProperty("--bg3",themes[c][3]);
+  }
+}
+
+function runDemo(){
+  const pass=document.getElementById("password").value;
+  const t=document.getElementById("terminal");
+  const e=document.getElementById("error");
+
+  e.innerHTML="";
+  t.innerHTML="> Awaiting authorization...";
+
+  if(pass!==CORRECT_PASSWORD){
+    e.innerHTML="❌ Authorization failed";
+    return;
+  }
+
+  const logs=[
+    "Authorization successful ✔",
+    "Detecting financing company...",
+    "Loading company configuration...",
+    "Initializing secure demo session...",
+    "Processing...",
+    "Completed ✔ (Demo only)",
+    "No real changes made"
+  ];
+
+  t.innerHTML="";
+  let i=0;
+  const run=setInterval(()=>{
+    t.innerHTML+="<br>> "+logs[i];
+    t.scrollTop=t.scrollHeight;
+    i++;
+    if(i>=logs.length) clearInterval(run);
+  },700);
+}
+</script>
+
+</body>
+</html>
